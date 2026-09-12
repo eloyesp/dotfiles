@@ -67,3 +67,26 @@ o.bind("SUPER + SHIFT + G", "Gemini", { webapp = "https://gemini.google.com" })
 -- Firefox on SUPER+SHIFT+X (the default had the X webapp there).
 hl.unbind("SUPER + SHIFT + X")
 o.bind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
+
+-- ---------------------------------------------------------------------------
+-- 3. Master layout look & feel.
+-- ---------------------------------------------------------------------------
+hl.config({
+  general = {
+    gaps_in = 3,
+    gaps_out = 5,
+    border_size = 2,
+    layout = "master",
+  },
+
+  decoration = {
+    rounding = 2,
+  },
+
+  master = {
+    mfact = 0.65,
+    new_status = "master",
+    orientation = "center",
+    slave_count_for_center_master = 4,
+  },
+})
