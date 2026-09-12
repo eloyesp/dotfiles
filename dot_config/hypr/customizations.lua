@@ -46,19 +46,25 @@ hl.unbind("SUPER + K")
 o.bind("SUPER + J", "Cycle windows forward", hl.dsp.layout("cyclenext"))
 o.bind("SUPER + K", "Cycle windows backward", hl.dsp.layout("cycleprev"))
 
--- Cycle the global layout: master -> monocle -> dwindle -> scrolling.
-local layout_order = { "master", "monocle", "dwindle", "scrolling" }
-o.bind("SUPER + M", "Cycle layout", function()
-  local current = hl.get_config("general.layout") or "dwindle"
-  local next_layout
-  for index, name in ipairs(layout_order) do
-    if name == current then
-      next_layout = layout_order[index % #layout_order + 1]
-      break
-    end
-  end
-  hl.config({ general = { layout = next_layout or "master" } })
-end)
+-- Cycle the ACTIVE WORKSPACE layout: master -> monocle -> dwindle -> scrolling.
+-- Works on the workspace's own layout rule (like SUPER+ALT+L's toggle) so the
+-- master layout is always one more press away, even after a stray layout change.
+o.bind("SUPER + M", "Cycle layout", [[
+bash -c '
+ws=$(hyprctl activeworkspace -j | jq -r .id)
+current=$(hyprctl activeworkspace -j | jq -r .tiledLayout)
+case "$current" in
+  master) next=monocle ;;
+  monocle) next=dwindle ;;
+  dwindle) next=scrolling ;;
+  *) next=master ;;
+esac
+mkdir -p "$HOME/.local/state/omarchy/workspace-layouts"
+printf "hl.workspace_rule({ workspace = \"%s\", layout = \"%s\" })\n" "$ws" "$next" > "$HOME/.local/state/omarchy/workspace-layouts/$ws.lua"
+hyprctl eval "hl.workspace_rule({ workspace = \"$ws\", layout = \"$next\" })" >/dev/null 2>&1
+omarchy-notification-send -u low "Layout: $next"
+'
+]])
 
 -- Gemini on SUPER+SHIFT+G (the default had Signal there).
 hl.unbind("SUPER + SHIFT + G")
