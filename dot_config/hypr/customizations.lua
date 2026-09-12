@@ -100,3 +100,8 @@ hl.config({
     kb_options = "compose:caps,esperanto:qwerty",
   },
 })
+
+-- ---------------------------------------------------------------------------
+-- 5. Autostart the night light (hyprsunset).
+-- ---------------------------------------------------------------------------
+o.launch_on_start("hyprsunset")
