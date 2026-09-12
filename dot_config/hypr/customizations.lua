@@ -90,3 +90,13 @@ hl.config({
     slave_count_for_center_master = 4,
   },
 })
+
+-- ---------------------------------------------------------------------------
+-- 4. Keyboard layout: Spanish + Esperanto.
+-- ---------------------------------------------------------------------------
+hl.config({
+  input = {
+    kb_layout = "es",
+    kb_options = "compose:caps,esperanto:qwerty",
+  },
+})
