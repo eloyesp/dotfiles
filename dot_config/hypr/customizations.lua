@@ -46,6 +46,13 @@ hl.unbind("SUPER + K")
 o.bind("SUPER + J", "Cycle windows forward", hl.dsp.layout("cyclenext"))
 o.bind("SUPER + K", "Cycle windows backward", hl.dsp.layout("cycleprev"))
 
+-- SUPER+L no longer toggles the workspace layout (that could strand a
+-- workspace off master, with no obvious way back). L now moves focus right,
+-- and the workspace-layout toggle lives on SUPER+ALT+L.
+hl.unbind("SUPER + L")
+o.bind("SUPER + L", "Focus right", hl.dsp.focus({ direction = "r" }))
+o.bind("SUPER + ALT + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+
 -- Cycle the ACTIVE WORKSPACE layout: master -> monocle -> dwindle -> scrolling.
 -- Works on the workspace's own layout rule (like SUPER+ALT+L's toggle) so the
 -- master layout is always one more press away, even after a stray layout change.
