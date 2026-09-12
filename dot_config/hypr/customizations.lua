@@ -53,6 +53,10 @@ hl.unbind("SUPER + L")
 o.bind("SUPER + L", "Focus right", hl.dsp.focus({ direction = "r" }))
 o.bind("SUPER + ALT + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 
+-- The keybindings menu that used to live on SUPER+K now lives on SUPER+SHIFT+K
+-- (SUPER+K is taken by the windows cycle above).
+o.bind("SUPER + SHIFT + K", "Keybindings", "omarchy-menu-keybindings")
+
 -- Cycle the ACTIVE WORKSPACE layout: master -> monocle -> dwindle -> scrolling.
 -- Works on the workspace's own layout rule (like SUPER+ALT+L's toggle) so the
 -- master layout is always one more press away, even after a stray layout change.
