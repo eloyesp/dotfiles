@@ -30,13 +30,14 @@ hl.unbind("SUPER + P")
 o.bind("SUPER + P", "Apps menu", "omarchy-menu toggle apps")
 o.bind("SUPER + SHIFT + P", "Pseudo window", hl.dsp.window.pseudo())
 
--- SUPER+RETURN moves the active window to master/root and swaps it with the
--- master. The terminal moves to SUPER+SHIFT+RETURN; the browser that used to
--- sit there remains available on SUPER+SHIFT+B.
+-- SUPER+RETURN makes the active window the master (the previous suggested
+-- "movetoroot active unstable" layoutmsg is not supported by the master
+-- layout, so the binding emits no warning). The terminal moves to
+-- SUPER+SHIFT+RETURN; the browser that used to sit there remains available on
+-- SUPER+SHIFT+B.
 hl.unbind("SUPER + RETURN")
 hl.unbind("SUPER + SHIFT + RETURN")
-o.bind("SUPER + RETURN", "Move window to root", hl.dsp.layout("movetoroot active unstable"))
-o.bind("SUPER + RETURN", "Swap window with master", hl.dsp.layout("swapwithmaster auto"))
+o.bind("SUPER + RETURN", "Move window to master", hl.dsp.layout("swapwithmaster auto"))
 o.bind("SUPER + SHIFT + RETURN", "Terminal", { omarchy = "terminal" })
 
 -- Cycle windows with SUPER+J/K (defaults: J toggled split, K opened the
