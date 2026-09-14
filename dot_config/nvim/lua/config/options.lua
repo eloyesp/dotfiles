@@ -2,4 +2,9 @@
 require("config.remote_clipboard").setup()
 
 vim.opt.relativenumber = false
+vim.opt.spelllang = {
+  "es_mx",
+  "en_us",
+  "eo",
+}
 vim.g.autoformat = false
