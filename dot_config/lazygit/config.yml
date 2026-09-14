@@ -1,0 +1,4 @@
+# Prevent unintentional quit
+keybinding:
+  universal:
+    quit: Q
