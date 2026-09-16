@@ -22,3 +22,9 @@ Triggers: writing/editing/reviewing source code, committing changes.
 - Language preference: Ruby > Bash > alternatives
 - Ruby: use OOP style, prevent the use of global scope; ask before creating
   classes. Use ruby conventions: name methods by return value, not process.
+
+## TDD
+
+When the project has automated tests and the user asks for a new feature or a
+bug fix, write a failing test first, then the code. Run the test to verify the
+failure, then verify it passes after the change.
