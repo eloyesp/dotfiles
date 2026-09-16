@@ -11,7 +11,7 @@ description: >
 
 When working on a git repository, changes MUST be done one by one, doing one
 commit per logical change — NEVER merge two semantic changes on the same
-commit.
+commit. Noisy changes get their own commit.
 
 Always ask for confirmation before modifying existing commits or doing changes to
 untracked files.
@@ -22,6 +22,8 @@ commit message, NOT to code comments.
 ## Commit message conventions
 
 - Subject line: imperative, capitalized, under 50 chars
+- No type/scope prefix
 - Body explains the "why", wrapped to 72 chars, only when required
 - Use !fix and !squash when it makes sense to correct old commits later
 - Always end files with a trailing newline (git default, avoids noisy diffs)
+- Review diff before committing — remove unused vars, dead code, default config, unnecessary lines

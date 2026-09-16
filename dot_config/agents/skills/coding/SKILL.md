@@ -22,11 +22,3 @@ Triggers: writing/editing/reviewing source code, committing changes.
 - Language preference: Ruby > Bash > alternatives
 - Ruby: use OOP style, prevent the use of global scope; ask before creating
   classes. Use ruby conventions: name methods by return value, not process.
-
-## Commit Rules
-
-- One commit per logical change
-- Short title, no type/scope prefix
-- Body only for design decisions
-- Noisy changes get their own commit
-- Review diff before committing — remove unused vars, dead code, default config, unnecessary lines
