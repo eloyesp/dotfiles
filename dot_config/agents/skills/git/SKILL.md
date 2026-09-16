@@ -11,7 +11,9 @@ description: >
 
 When working on a git repository, changes MUST be done one by one, doing one
 commit per logical change — NEVER merge two semantic changes on the same
-commit. Noisy changes get their own commit.
+commit. Supporting changes (tests, docs, config for the artifact) belong with
+their feature commit, not in a separate one. Noisy changes get their own
+commit.
 
 Always ask for confirmation before modifying existing commits or doing changes to
 untracked files.
