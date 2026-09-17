@@ -7,3 +7,7 @@ modification, the baseline (unmodified) content is committed first.
 
 Automatic changes (e.g. from omarchy updates) are kept in separate commits
 from manual ones.
+
+## Notes
+
+- [i18n](i18n.md) — Spanish-language status on the Omarchy bar/shell
