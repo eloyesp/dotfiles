@@ -27,3 +27,9 @@
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
+
+-- Replace the default power-key gesture (opens the system menu while locked)
+-- with a safe suspend: retries while logind refuses to suspend.
+hl.unbind("XF86PowerOff")
+o.bind("XF86PowerOff", "Safe suspend", "omarchy-safe-suspend", { locked = true })
+o.bind("SUPER + SHIFT + XF86PowerOff", "Force suspend", "systemctl suspend", { locked = true })

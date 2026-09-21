@@ -1,0 +1,31 @@
+#!/bin/bash
+# Suspend from the power button, retrying when logind refuses.
+# A sleep block inhibitor (e.g. omarchy-update-stay-awake) makes logind reject
+# the suspend; we keep retrying until it accepts.
+
+set -euo pipefail
+
+window_s=300
+step_s=30
+glyph="󰒲"
+
+elapsed=0
+while :; do
+  if systemctl suspend; then
+    exit 0
+  fi
+
+  if (( elapsed == 0 )); then
+    omarchy-notification-send -g "$glyph" -u critical \
+      "Suspend delayed" "Something is blocking the suspend; will keep retrying."
+  fi
+
+  if (( elapsed >= window_s )); then
+    omarchy-notification-send -g "$glyph" -u critical \
+      "Not suspended" "Still blocked after 5 minutes; press the power button again."
+    exit 1
+  fi
+
+  sleep "$step_s"
+  elapsed=$((elapsed + step_s))
+done
