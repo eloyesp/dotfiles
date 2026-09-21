@@ -130,7 +130,7 @@ o.launch_on_start("hyprsunset")
 -- 6. Window rules.
 -- ---------------------------------------------------------------------------
 
--- KeePassXC is a reference app: float it instead of squeezing it into a
--- master-layout slave slot. Matches both the XWayland and native Wayland
--- class names.
-o.window("^(KeePassXC|org.keepassxc.KeePassXC)$", { no_screen_share = true, tag = "+floating-window" })
+-- KeePassXC is a reference app: pseudotile it so the master layout keeps a
+-- slot for it while rendering it at its own size. Matches both the XWayland
+-- and native Wayland class names.
+o.window("^(KeePassXC|org.keepassxc.KeePassXC)$", { no_screen_share = true, pseudo = true })
