@@ -125,3 +125,12 @@ hl.config({
 -- 5. Autostart the night light (hyprsunset).
 -- ---------------------------------------------------------------------------
 o.launch_on_start("hyprsunset")
+
+-- ---------------------------------------------------------------------------
+-- 6. Window rules.
+-- ---------------------------------------------------------------------------
+
+-- KeePassXC is a reference app: float it instead of squeezing it into a
+-- master-layout slave slot. Matches both the XWayland and native Wayland
+-- class names.
+o.window("^(KeePassXC|org.keepassxc.KeePassXC)$", { no_screen_share = true, tag = "+floating-window" })
