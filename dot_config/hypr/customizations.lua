@@ -86,6 +86,11 @@ o.bind("SUPER + SHIFT + G", "Gemini", { webapp = "https://gemini.google.com" })
 hl.unbind("SUPER + SHIFT + X")
 o.bind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
 
+-- Telegram on SUPER+SHIFT+T: focus the window if running (switching
+-- workspaces as needed), otherwise launch it. Relaunching the existing
+-- instance also brings it back out of the tray.
+o.bind("SUPER + SHIFT + T", "Telegram", "omarchy-launch-or-focus telegram \"uwsm-app -- /usr/bin/Telegram\"")
+
 -- ---------------------------------------------------------------------------
 -- 3. Master layout look & feel.
 -- ---------------------------------------------------------------------------
