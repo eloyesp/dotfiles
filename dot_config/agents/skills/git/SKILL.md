@@ -16,7 +16,10 @@ their feature commit, not in a separate one. Noisy changes get their own
 commit.
 
 Always ask for confirmation before modifying existing commits or doing changes to
-untracked files.
+untracked files. Rebase actions always need user confirmation, even when a rebase
+looks like the obvious way to finish a task. When the user asks for `fixup!`
+commits, create exactly those and stop there — do not rebase, autosquash, or
+otherwise fold them into earlier commits unless the user asks for that separately.
 
 Within a git repository, the reason and context of changes belongs to the
 commit message, NOT to code comments.
