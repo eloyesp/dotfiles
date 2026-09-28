@@ -7,15 +7,6 @@ return {
       layout = {
         fullscreen = true,
       },
-      win = {
-        input = {
-          keys = {
-            ["<a-t>"] = false, -- remove default
-            ["<c-t>"] = { "trouble_open", mode = { "n", "i" } },
-            ["<c-o>"] = { "tab", mode = { "n", "i" } },
-          },
-        },
-      },
     },
   },
 }
