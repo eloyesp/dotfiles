@@ -14,7 +14,7 @@ Rules:
   `executable_`) and `.chezmoiignore` keeps this repo's own docs out of the
   target state.
 - Commit conventions, as documented in
-  `dot_config/agents/skills/git/SKILL.md`:
+  `dot_agents/skills/git/SKILL.md`:
   - one commit per change, short imperative subject;
   - a file that already had local edits is committed as a baseline first,
     then the modifications;
