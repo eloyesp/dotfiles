@@ -95,6 +95,14 @@ o.bind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
 -- instance also brings it back out of the tray.
 o.bind("SUPER + SHIFT + T", "Telegram", "omarchy-launch-or-focus telegram \"uwsm-app -- /usr/bin/Telegram\"")
 
+-- WhatsApp takes SUPER+SHIFT+W (Omawrite's default) and Omawrite moves to
+-- SUPER+SHIFT+CTRL+W: W lands on the chat app the daily drivers reach for,
+-- and the extra modifier keeps the note-taking app one key further away.
+hl.unbind("SUPER + SHIFT + W")
+hl.unbind("SUPER + SHIFT + ALT + G")
+o.bind("SUPER + SHIFT + W", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
+o.bind("SUPER + SHIFT + CTRL + W", "Omawrite", { launch = "omawrite" })
+
 -- ---------------------------------------------------------------------------
 -- 3. Power key: replace the default gesture (which opens the system menu
 --    while locked) with a safe suspend that retries while logind refuses.
