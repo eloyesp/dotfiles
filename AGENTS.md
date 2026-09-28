@@ -30,6 +30,3 @@ Tips:
 - When users ask about tool features or behavior, check the man pages and
   README files first (e.g. `man foot`, `pacman -Ql <package> | grep
   README`) before suggesting alternatives or workarounds.
-- `dot_config/AGENTS.md` and `dot_config/README.md` describe the older
-  "`~/.config` is a git repo" workflow. They are kept as they were, because
-  they are themselves managed files; the rules above supersede them.
