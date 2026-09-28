@@ -28,6 +28,7 @@ commit message, NOT to code comments.
 
 - Subject line: imperative, capitalized, under 50 chars
 - No type/scope prefix
+- Never add a Co-Authored-By trailer to a commit you make
 - Body explains the "why", wrapped to 72 chars, only when required
 - Use !fix and !squash when it makes sense to correct old commits later
 - Always end files with a trailing newline (git default, avoids noisy diffs)
