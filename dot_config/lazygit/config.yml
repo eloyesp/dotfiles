@@ -2,3 +2,7 @@
 keybinding:
   universal:
     quit: Q
+
+# $EDITOR is omarchy-launch-editor, so lazygit would fall back to vim
+os:
+  editPreset: nvim
