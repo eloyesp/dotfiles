@@ -29,10 +29,15 @@ end
 -- 2. Custom keybindings.
 -- ---------------------------------------------------------------------------
 
--- Launcher on SUPER+P (the default "pseudo window" moved to SUPER+SHIFT+P).
+-- Launcher on SUPER+P; the default "pseudo window" moved on to SUPER+ALT+P.
 hl.unbind("SUPER + P")
 o.bind("SUPER + P", "Apps menu", "omarchy-menu toggle apps")
-o.bind("SUPER + SHIFT + P", "Pseudo window", hl.dsp.window.pseudo())
+o.bind("SUPER + ALT + P", "Pseudo window", hl.dsp.window.pseudo())
+
+-- KeePassXC on SUPER+SHIFT+P, run or focus (the default had Google Photos
+-- there, removed above). Match the Wayland app-id, not "keepassxc": the latter
+-- also matches browser tab titles.
+o.bind("SUPER + SHIFT + P", "KeePassXC", "omarchy-launch-or-focus org.keepassxc \"uwsm-app -- /usr/bin/keepassxc\"")
 
 -- SUPER+RETURN makes the active window the master (the previous suggested
 -- "movetoroot active unstable" layoutmsg is not supported by the master
