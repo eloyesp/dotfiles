@@ -90,16 +90,14 @@ o.bind("SUPER + SHIFT + G", "Gemini", { webapp = "https://gemini.google.com" })
 hl.unbind("SUPER + SHIFT + X")
 o.bind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
 
--- Telegram on SUPER+SHIFT+T: focus the window if running (switching
--- workspaces as needed), otherwise launch it. Relaunching the existing
--- instance also brings it back out of the tray.
+-- Chat applications, (SUPER + SHIFT + CODE), focus if already open.
+-- Telegram (T)
+-- Slack (S) (the default had Google Maps there, removed above).
+-- WhatsApp (W) (Omawrite moved to SUPER+SHIFT+CTRL+W)
 o.bind("SUPER + SHIFT + T", "Telegram", "omarchy-launch-or-focus telegram \"uwsm-app -- /usr/bin/Telegram\"")
-
--- WhatsApp takes SUPER+SHIFT+W (Omawrite's default) and Omawrite moves to
--- SUPER+SHIFT+CTRL+W: W lands on the chat app the daily drivers reach for,
--- and the extra modifier keeps the note-taking app one key further away.
+o.bind("SUPER + SHIFT + S", "Slack", "omarchy-launch-or-focus slack \"uwsm-app -- /usr/bin/slack\"")
 hl.unbind("SUPER + SHIFT + W")
-hl.unbind("SUPER + SHIFT + ALT + G")
+hl.unbind("SUPER + SHIFT + ALT + G") -- default WhatsApp
 o.bind("SUPER + SHIFT + W", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
 o.bind("SUPER + SHIFT + CTRL + W", "Omawrite", { launch = "omawrite" })
 
