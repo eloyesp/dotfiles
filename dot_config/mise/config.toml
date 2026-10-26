@@ -1,0 +1,9 @@
+[tools]
+codex = "latest"
+gh = "2"
+node = "26"
+opencode = "1"
+ruby = "4"
+
+[settings.upgrade]
+auto_prune = false
