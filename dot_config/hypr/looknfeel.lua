@@ -25,3 +25,8 @@ hl.config({
 -- squeeze it into a slave slot. No fixed size: it keeps its own geometry.
 -- Matches both the XWayland and native Wayland class names.
 o.window("^(KeePassXC|org.keepassxc.KeePassXC)$", { no_screen_share = true, float = true, center = true })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
