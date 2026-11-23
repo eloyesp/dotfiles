@@ -99,12 +99,14 @@ o.bind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
 -- Telegram (T)
 -- Slack (S) (the default had Google Maps there, removed above).
 -- WhatsApp (W) (Omawrite moved to SUPER+SHIFT+CTRL+W)
+hl.unbind("SUPER + SHIFT + T")
 o.bind("SUPER + SHIFT + T", "Telegram", "omarchy-launch-or-focus telegram \"uwsm-app -- /usr/bin/Telegram\"")
 o.bind("SUPER + SHIFT + S", "Slack", "omarchy-launch-or-focus slack \"uwsm-app -- /usr/bin/slack\"")
 hl.unbind("SUPER + SHIFT + W")
 hl.unbind("SUPER + SHIFT + ALT + G") -- default WhatsApp
 o.bind("SUPER + SHIFT + W", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
 o.bind("SUPER + SHIFT + CTRL + W", "Omawrite", { launch = "omawrite" })
+o.bind("SUPER + SHIFT + A", "Activity", { tui = "btop" })
 
 -- ---------------------------------------------------------------------------
 -- 3. Power key: replace the default gesture (which opens the system menu
