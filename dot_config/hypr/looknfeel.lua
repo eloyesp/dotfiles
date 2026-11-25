@@ -21,6 +21,9 @@ hl.config({
   },
 })
 
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 48 })
+hl.workspace_rule({ workspace = "w[tv2]", gaps_out = 24 })
+
 -- KeePassXC is a reference app: float it so the master layout doesn't
 -- squeeze it into a slave slot. No fixed size: it keeps its own geometry.
 -- Matches both the XWayland and native Wayland class names.
