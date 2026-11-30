@@ -29,6 +29,11 @@ end
 -- 2. Custom keybindings.
 -- ---------------------------------------------------------------------------
 
+hl.unbind("SUPER + grave")
+hl.unbind("SUPER + SHIFT + grave")
+o.bind("SUPER + code:49", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
+o.bind("SUPER + SHIFT + code:49", "Move window to Quake console", hl.dsp.window.move({ workspace = "special:qconsole", follow = false }))
+
 -- Launcher on SUPER+P; the default "pseudo window" moved on to SUPER+ALT+P.
 hl.unbind("SUPER + P")
 o.bind("SUPER + P", "Apps menu", "omarchy-menu toggle apps")
