@@ -84,8 +84,9 @@ omarchy-notification-send -u low "Layout: $next"
 -- Gemini on SUPER+SHIFT+G (the default had Signal there).
 o.rebind("SUPER + SHIFT + G", "Gemini", { webapp = "https://gemini.google.com" })
 
--- Firefox on SUPER+SHIFT+X (the default had the X webapp there).
+-- Firefox on SUPER+SHIFT+X (the default had the X webapp there). ALT: private
 o.rebind("SUPER + SHIFT + X", "Firefox", { launch = "firefox" })
+o.rebind("SUPER + SHIFT + ALT + X", "Firefox private", "firefox --private-window")
 
 -- Chat applications, (SUPER + SHIFT + CODE), focus if already open.
 -- Telegram (T)
