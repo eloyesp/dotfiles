@@ -120,10 +120,3 @@ o.bind("SUPER + SHIFT + A", "Activity", { tui = "btop" })
 hl.unbind("XF86PowerOff")
 o.bind("XF86PowerOff", "Safe suspend", "omarchy-safe-suspend", { locked = true })
 o.bind("SUPER + SHIFT + XF86PowerOff", "Force suspend", "systemctl suspend", { locked = true })
-
--- Dictation keys from before Alt + Space and Right Alt became the defaults.
--- Remove these lines to give the keys back to applications.
-if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
-  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
-end
